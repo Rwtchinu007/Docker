@@ -1,0 +1,12 @@
+FROM node:20-alpine 
+# it is a combination of node and alpine linux, which is a lightweight linux distribution.
+COPY package.json .
+COPY package-lock.json .
+# it means copy the package.json and package-lock.json files from the current directory to the root directory of the container.
+RUN npm install
+# it means run the command npm install to install the dependencies listed in the package.json file. 
+COPY ./server.js . 
+# it means copy the server.js file from the current directory to the root directory of the container.
+CMD ["node", "server.js"]
+
+
