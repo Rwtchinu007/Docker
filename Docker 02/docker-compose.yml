@@ -1,0 +1,19 @@
+services:
+
+  backend:
+  # the below line is the build context, which means that Docker will look for a Dockerfile in the ./Backend directory and use it to build the image for the backend service.
+    build: ./Backend
+#  the below line is port mapping, which means that the container's port 3000 will be accessible on the host machine's port 8080. This is useful for accessing the backend service from the host machine or from other containers.
+    ports:
+      - "8080:3000"
+    volumes:
+    # the below line is bind mount, which means that the files in ./Backend on the host machine will be mirrored in /app in the container. This is useful for development, as changes made to the files on the host machine will be reflected in the container without needing to rebuild the image.
+      - ./Backend:/app 
+    # the below line is a named volume, which means that the files in /app/node_modules in the container will be stored in a Docker-managed volume called backend_node_modules. This is useful for persisting data across container restarts and for sharing data between containers.
+      - backend_node_modules:/app/node_modules
+    # the below line is a command, which means that the container will run the specified command when it starts. This is useful for running scripts or starting services. 
+    command: npx nodemon -L server.js
+
+
+volumes:
+  backend_node_modules:

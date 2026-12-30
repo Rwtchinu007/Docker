@@ -1,0 +1,17 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+#  the below command will copy the package.json and package-lock.json files to the working directory in the container
+# COPY package.json ./
+# COPY package-lock.json ./
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+# the below command will expose port 3000 on the container.
+# EXPOSE 3000
+
+CMD ["node", "server.js"]
