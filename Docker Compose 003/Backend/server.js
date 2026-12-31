@@ -3,6 +3,7 @@ import morgan from "morgan";
 import cors from "cors";
 
 const app = express();
+app.use(express.static("public"));
 
 app.use(morgan("dev"));
 
@@ -22,6 +23,10 @@ app.get("/api/users", (req, res) => {
     { id: 4, name: "Bob Brown" },
   ];
   res.status(200).json(users);
+});
+
+app.get("*name", (req, res) => {
+  res.sendFile("public/index.html", { root: __dirname });
 });
 
 app.listen(3000, () => {
